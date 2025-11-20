@@ -1,0 +1,77 @@
+[tool.poetry]
+name = "stock-trading-platform"
+version = "0.1.0"
+description = "Stock trading backend built with Django, DRF, Celery, Redis, and PostgreSQL."
+authors = ["CodeGraphers <engineering@codegraphers.io>"]
+readme = "README.md"
+packages = [
+    { include = "api", from = "src" },
+    { include = "config", from = "src" },
+    { include = "core", from = "src" },
+    { include = "accounts", from = "src" },
+    { include = "markets", from = "src" },
+    { include = "trading", from = "src" },
+    { include = "worker", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+django = "^5.1"
+psycopg2-binary = "^2.9.9"
+djangorestframework = "^3.15.2"
+djangorestframework-simplejwt = "^5.3.1"
+drf-spectacular = "^0.27.2"
+django-filter = "^24.3"
+django-cors-headers = "^4.4.0"
+django-environ = "^0.11.2"
+django-redis = "^5.4.0"
+redis = "^5.1.0"
+celery = "^5.4.0"
+flower = "^2.0.1"
+django-extensions = "^3.2.3"
+gunicorn = "^23.0.0"
+python-dateutil = "^2.9.0.post0"
+pytz = "^2024.1"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.10.0"
+ruff = "^0.7.0"
+mypy = "^1.11.2"
+pytest = "^8.3.2"
+pytest-django = "^4.8.0"
+pytest-cov = "^5.0.0"
+model-bakery = "^1.17.0"
+pre-commit = "^4.0.1"
+types-requests = "^2.32.0.20241016"
+pytest-xdist = "^3.8.0"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "N", "UP", "DJ", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.isort]
+known-first-party = ["api", "config", "core", "accounts", "markets", "trading", "worker"]
+
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = [
+    "tests.py",
+    "test_*.py",
+    "*_tests.py",
+]
+addopts = "--cov=src --cov-report=term-missing"
+
+[tool.mypy]
+ignore_missing_imports = true
+exclude = "migrations"
